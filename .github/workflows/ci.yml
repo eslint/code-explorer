@@ -24,7 +24,7 @@ jobs:
         name: Checks (typechecking, linting, formatting)
         # run only if triggered by push on a branch or by a PR event for a PR which is not a draft
         if: ${{ !github.event.pull_request || github.event.pull_request.draft == false }}
-        runs-on: ubuntu-24.04
+        runs-on: ubuntu-26.04
         steps:
             - uses: actions/checkout@v7
 
@@ -49,12 +49,11 @@ jobs:
             - name: Build production bundle (vite build)
               run: npm run build
 
-    e2e-test:
-        name: E2E Tests (Playwright)
-        timeout-minutes: 10
-        # run only if triggered by push on a branch or by a PR event for a PR which is not a draft
-        if: ${{ !github.event.pull_request || github.event.pull_request.draft == false }}
-        runs-on: ubuntu-24.04
+    resolve-version:
+        name: Resolve Playwright version
+        runs-on: ubuntu-26.04
+        outputs:
+            pw_version: ${{ steps.ver.outputs.version }}
         steps:
             - uses: actions/checkout@v7
 
@@ -67,8 +66,31 @@ jobs:
             - name: Install dependencies
               run: npm ci
 
-            - name: Install Playwright browsers
-              run: npx playwright install chromium firefox webkit --with-deps --no-shell
+            - id: ver
+              run: |
+                  PWVer=$(node -p "require('./node_modules/playwright/package.json').version")
+                  echo "version=$PWVer" >> "$GITHUB_OUTPUT"
+
+    e2e-test:
+        name: E2E Tests (Playwright)
+        needs: resolve-version
+        timeout-minutes: 10
+        # run only if triggered by push on a branch or by a PR event for a PR which is not a draft
+        if: ${{ !github.event.pull_request || github.event.pull_request.draft == false }}
+        runs-on: ubuntu-26.04
+        container:
+            image: mcr.microsoft.com/playwright:v${{ needs.resolve-version.outputs.pw_version }}
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Install Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
 
             - name: Run Playwright tests
               run: npm run test:e2e
