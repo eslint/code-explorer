@@ -80,6 +80,7 @@ jobs:
         runs-on: ubuntu-26.04
         container:
             image: mcr.microsoft.com/playwright:v${{ needs.resolve-version.outputs.pw_version }}
+            options: --user 1001
         steps:
             - uses: actions/checkout@v7
 
