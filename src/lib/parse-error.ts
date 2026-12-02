@@ -1,5 +1,5 @@
 export const parseError = (error: unknown): string => {
-	let message = "An error occurred";
+	let message: string;
 
 	if (
 		error instanceof Error ||

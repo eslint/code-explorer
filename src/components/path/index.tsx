@@ -16,7 +16,7 @@ export const CodePath: FC = () => {
 	const { index, indexes } = pathIndex;
 	const [extracted, setExtracted] = useState<CodePathData[] | null>(null);
 	const [error, setError] = useState<string | null>(null);
-	const hasMountedDebouncedEffect = useRef(false);
+	const hasMountedDebouncedEffectRef = useRef(false);
 
 	useEffect(() => {
 		const fetchCodePath = () => {
@@ -49,8 +49,8 @@ export const CodePath: FC = () => {
 			}
 		};
 
-		if (!hasMountedDebouncedEffect.current) {
-			hasMountedDebouncedEffect.current = true;
+		if (!hasMountedDebouncedEffectRef.current) {
+			hasMountedDebouncedEffectRef.current = true;
 			fetchCodePath();
 			return;
 		}
