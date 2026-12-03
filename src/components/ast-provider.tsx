@@ -6,6 +6,7 @@ import type { ParseResult, FileError } from "@eslint/core";
 import css from "@eslint/css";
 import json from "@eslint/json";
 import markdown from "@eslint/markdown";
+import { parseShell, visitorKeys as shellVisitorKeys } from "@eslint/shell";
 import html from "@html-eslint/eslint-plugin";
 import { useExplorer, type ExplorerState } from "@/hooks/use-explorer";
 import { assertIsUnreachable } from "@/lib/utils";
@@ -20,6 +21,7 @@ type ParseInput = Pick<
 	| "jsonOptions"
 	| "markdownOptions"
 	| "htmlOptions"
+	| "shellOptions"
 >;
 
 type ASTResult = ReturnType<typeof addEsqueryMatchedNodes>;
@@ -39,6 +41,7 @@ export const ASTProvider: React.FC<ASTProviderProps> = ({ children }) => {
 		jsonOptions,
 		markdownOptions,
 		htmlOptions,
+		shellOptions,
 		esquerySelector,
 	} = useExplorer();
 	const selector = esquerySelector?.selector ?? "";
@@ -53,6 +56,7 @@ export const ASTProvider: React.FC<ASTProviderProps> = ({ children }) => {
 				jsonOptions,
 				markdownOptions,
 				htmlOptions,
+				shellOptions,
 			}),
 		[
 			language,
@@ -62,11 +66,17 @@ export const ASTProvider: React.FC<ASTProviderProps> = ({ children }) => {
 			jsonOptions,
 			markdownOptions,
 			htmlOptions,
+			shellOptions,
 		],
 	);
 	const astResult = useMemo(
-		() => addEsqueryMatchedNodes(astParseResult, selector),
-		[astParseResult, selector],
+		() =>
+			addEsqueryMatchedNodes(
+				astParseResult,
+				selector,
+				language === "shell" ? shellVisitorKeys : undefined,
+			),
+		[astParseResult, selector, language],
 	);
 
 	return (
@@ -90,6 +100,7 @@ function parseCode({
 	jsonOptions,
 	markdownOptions,
 	htmlOptions,
+	shellOptions,
 }: ParseInput): ParseResult<unknown> {
 	switch (language) {
 		case "javascript": {
@@ -123,9 +134,8 @@ function parseCode({
 					bom: false,
 				},
 				{
-					languageOptions: {
-						allowTrailingCommas,
-					},
+					languageOptions:
+						jsonMode === "jsonc" ? { allowTrailingCommas } : {},
 				},
 			);
 		}
@@ -177,6 +187,17 @@ function parseCode({
 			);
 		}
 
+		case "shell": {
+			try {
+				const { ast } = parseShell(code.shell, {
+					variant: shellOptions.variant,
+				});
+				return { ast, ok: true };
+			} catch (err) {
+				return { ok: false, errors: [err as FileError] };
+			}
+		}
+
 		default: {
 			assertIsUnreachable(language);
 		}
@@ -186,11 +207,13 @@ function parseCode({
 function addEsqueryMatchedNodes(
 	astParseResult: ParseResult<unknown>,
 	selector: string,
+	visitorKeys?: Record<string, string[]>,
 ) {
 	if (astParseResult.ok) {
 		const esqueryMatchedNodes = getEsqueryMatchedNodes(
 			astParseResult.ast,
 			selector,
+			visitorKeys,
 		);
 
 		return {
@@ -202,12 +225,17 @@ function addEsqueryMatchedNodes(
 	}
 }
 
-function getEsqueryMatchedNodes(ast: unknown, esquerySelector: string) {
+function getEsqueryMatchedNodes(
+	ast: unknown,
+	esquerySelector: string,
+	visitorKeys?: Record<string, string[]>,
+) {
 	if (esquerySelector.trim().length > 0) {
 		try {
 			const esqueryMatchedNodes = esquery.match(
 				ast as EstreeNode,
 				esquery.parse(esquerySelector),
+				visitorKeys ? { visitorKeys } : undefined,
 			) as unknown[];
 			return esqueryMatchedNodes;
 		} catch {
