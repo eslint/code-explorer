@@ -57,7 +57,14 @@ const SanitizeValue = ({
 
 		return (
 			<pre className="ml-8 max-h-44 bg-card border overflow-auto rounded-lg p-3">
-				{JSON.stringify(value, null, 2)}
+				{JSON.stringify(
+					value,
+					(_, subValue) =>
+						typeof subValue === "bigint"
+							? `${subValue.toString()}n`
+							: subValue,
+					2,
+				)}
 			</pre>
 		);
 	}
