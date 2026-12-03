@@ -9,7 +9,7 @@ import { parseError } from "@/lib/parse-error";
 
 export const AST: FC = () => {
 	const result = useAST();
-	const { viewModes, language } = useExplorer();
+	const { viewModes, language, filter } = useExplorer();
 	const { astView } = viewModes;
 
 	if (!result.ok) {
@@ -29,13 +29,26 @@ export const AST: FC = () => {
 				key={`${language}`}
 				defaultValue={[`0-${(result.ast as ASTNode).type}`]}
 			>
-				<ASTTreeItem
-					data={result.ast as ASTNode}
-					index={0}
-					esqueryMatchedNodes={
-						result.esqueryMatchedNodes as ASTNode[]
-					}
-				/>
+				{filter && result.esqueryMatchedNodes.length > 0 ? (
+					<>
+						{result.esqueryMatchedNodes.map((node, index) => (
+							<ASTTreeItem
+								data={node as ASTNode}
+								key={index}
+								index={index + 1}
+								esqueryMatchedNodes={[]}
+							/>
+						))}
+					</>
+				) : (
+					<ASTTreeItem
+						data={result.ast as ASTNode}
+						index={0}
+						esqueryMatchedNodes={
+							result.esqueryMatchedNodes as ASTNode[]
+						}
+					/>
+				)}
 			</Accordion>
 		);
 	}

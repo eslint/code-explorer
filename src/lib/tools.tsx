@@ -1,4 +1,5 @@
 import { AST } from "@/components/ast";
+import { Filter } from "@/components/filter";
 import { CodePath } from "@/components/path";
 import { Scope } from "@/components/scope";
 import { Wrap } from "@/components/wrap";
@@ -13,7 +14,7 @@ export const tools = [
 		name: "AST",
 		value: "ast",
 		component: withErrorBoundary(AST),
-		options: [Wrap, AstViewMode],
+		options: [Wrap, Filter, AstViewMode],
 	},
 	{
 		name: "Scope",
