@@ -115,6 +115,9 @@ type ExplorerState = {
 	wrap: boolean;
 	setWrap: (wrap: boolean) => void;
 
+	filter: boolean;
+	setFilter: (filter: boolean) => void;
+
 	viewModes: ViewModes;
 	setViewModes: (viewModes: ViewModes) => void;
 
@@ -275,6 +278,9 @@ export const useExplorer = create<ExplorerState>()(
 
 				wrap: true,
 				setWrap: wrap => set({ wrap }),
+
+				filter: false,
+				setFilter: filter => set({ filter }),
 
 				viewModes: defaultViewModes,
 				setViewModes: viewModes => set({ viewModes }),
