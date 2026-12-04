@@ -35,7 +35,7 @@ export const AST: FC = () => {
 						{result.esqueryMatchedNodes.map((node, index) => (
 							<ASTTreeItem
 								data={node as ASTNode}
-								key={convertNodesToRanges([node])[0][0]}
+								key={`${node.type}-${convertNodesToRanges([node])[0] ?? index}`}
 								index={index + 1}
 								esqueryMatchedNodes={[]}
 							/>
@@ -58,12 +58,7 @@ export const AST: FC = () => {
 		<Editor
 			ariaLabel="AST JSON"
 			readOnly
-			value={JSON.stringify(
-				result.ast,
-				(_, value) =>
-					typeof value === "bigint" ? `${value.toString()}n` : value,
-				2,
-			)}
+			value={JSON.stringify(result.ast, null, 2)}
 		/>
 	);
 };
