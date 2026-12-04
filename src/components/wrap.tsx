@@ -21,6 +21,7 @@ export const Wrap: FC = () => {
 		<Button
 			onClick={() => setWrap(!wrap)}
 			variant={wrap ? "outline" : "ghost"}
+			aria-pressed={filter ? "true" : "false"}
 			className={mergeClassNames(
 				"flex items-center gap-2",
 				!wrap && "text-muted-foreground border border-transparent",
