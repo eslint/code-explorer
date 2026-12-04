@@ -22,6 +22,7 @@ export const Filter: FC = () => {
 		<Button
 			onClick={() => setFilter(!filter)}
 			variant={filter ? "outline" : "ghost"}
+			aria-pressed={filter ? "true" : "false"}
 			className={mergeClassNames(
 				"flex items-center gap-2",
 				!filter && "text-muted-foreground border border-transparent",
