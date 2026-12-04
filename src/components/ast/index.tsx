@@ -6,6 +6,7 @@ import { Editor } from "@/components/editor";
 import { ErrorState } from "@/components/error-boundary";
 import { ASTTreeItem, type ASTNode } from "@/components/ast/ast-tree-item";
 import { parseError } from "@/lib/parse-error";
+import { convertNodesToRanges } from "../../lib/convert-nodes-to-ranges";
 
 export const AST: FC = () => {
 	const result = useAST();
@@ -34,7 +35,7 @@ export const AST: FC = () => {
 						{result.esqueryMatchedNodes.map((node, index) => (
 							<ASTTreeItem
 								data={node as ASTNode}
-								key={index}
+								key={convertNodesToRanges([node])[0][0]}
 								index={index + 1}
 								esqueryMatchedNodes={[]}
 							/>
