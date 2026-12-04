@@ -15,7 +15,7 @@ export const Filter: FC = () => {
 	const { esqueryMatchedNodes } = useAST();
 
 	const isTreeAstView = tool === "ast" && astView === "tree";
-	const hasMatch = esqueryMatchedNodes.length > 0;
+	const hasMatch = esqueryMatchedNodes?.length > 0;
 	if (!isTreeAstView || !hasMatch) return null;
 
 	return (
