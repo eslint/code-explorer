@@ -68,10 +68,10 @@
     "espree": "^11.2.0",
     "esquery": "^1.7.0",
     "graphviz-react": "^1.2.5",
-    "lucide-react": "^1.78.0",
+    "lucide-react": "^1.80.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-resizable-panels": "^4.24.1",
+    "react-resizable-panels": "^4.24.3",
     "tailwind-merge": "^2.6.2",
     "tailwindcss-animate": "^1.0.7",
     "zustand": "^5.1.0"
@@ -83,8 +83,8 @@
     "@rolldown/plugin-babel": "^0.3.1",
     "@types/eslint-plugin-jsx-a11y": "^6.10.1",
     "@types/esquery": "^1.5.4",
-    "@types/node": "^24.19.2",
-    "@types/react": "^19.3.1",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "babel-plugin-react-compiler": "^1.0.0",
@@ -99,7 +99,7 @@
     "tailwindcss": "^3.4.19",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "yorkie": "^2.0.0"
   },
   "browserslist": {

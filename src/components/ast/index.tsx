@@ -44,7 +44,12 @@ export const AST: FC = () => {
 		<Editor
 			ariaLabel="AST JSON"
 			readOnly
-			value={JSON.stringify(result.ast, null, 2)}
+			value={JSON.stringify(
+				result.ast,
+				(_, value) =>
+					typeof value === "bigint" ? `${value.toString()}n` : value,
+				2,
+			)}
 		/>
 	);
 };
