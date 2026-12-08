@@ -32,14 +32,18 @@ export const AST: FC = () => {
 			>
 				{filter && result.esqueryMatchedNodes.length > 0 ? (
 					<>
-						{result.esqueryMatchedNodes.map((node, index) => (
-							<ASTTreeItem
-								data={node as ASTNode}
+						{result.esqueryMatchedNodes.map((nodeMatch, index) => {
+							const node = nodeMatch as ASTNode;
+
+							return (
+								<ASTTreeItem
+								data={node}
 								key={`${node.type}-${convertNodesToRanges([node])[0] ?? index}`}
 								index={index + 1}
 								esqueryMatchedNodes={[]}
 							/>
-						))}
+							)
+						})}
 					</>
 				) : (
 					<ASTTreeItem
