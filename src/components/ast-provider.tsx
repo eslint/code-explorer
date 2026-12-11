@@ -1,8 +1,13 @@
 import { createContext, useContext, useMemo } from "react";
+import { Buffer } from "buffer";
 import * as espree from "espree";
 import esquery from "esquery";
 import type { Node as EstreeNode } from "estree";
 import type { ParseResult, FileError } from "@eslint/core";
+import {
+	parseDocker,
+	visitorKeys as dockerVisitorKeys,
+} from "@eslint/docker";
 import css from "@eslint/css";
 import json from "@eslint/json";
 import markdown from "@eslint/markdown";
@@ -11,6 +16,11 @@ import html from "@html-eslint/eslint-plugin";
 import { useExplorer, type ExplorerState } from "@/hooks/use-explorer";
 import { assertIsUnreachable } from "@/lib/utils";
 import { templateEngineSyntaxPresets } from "@/lib/const";
+
+// dockerfile-ast uses Buffer.from() to detect a UTF-8 BOM.
+if (!("Buffer" in globalThis)) {
+	Object.assign(globalThis, { Buffer });
+}
 
 type ParseInput = Pick<
 	ExplorerState,
@@ -74,7 +84,11 @@ export const ASTProvider: React.FC<ASTProviderProps> = ({ children }) => {
 			addEsqueryMatchedNodes(
 				astParseResult,
 				selector,
-				language === "shell" ? shellVisitorKeys : undefined,
+				language === "shell"
+					? shellVisitorKeys
+					: language === "docker"
+						? dockerVisitorKeys
+						: undefined,
 			),
 		[astParseResult, selector, language],
 	);
@@ -196,6 +210,11 @@ function parseCode({
 			} catch (err) {
 				return { ok: false, errors: [err as FileError] };
 			}
+		}
+
+		case "docker": {
+			const { ast } = parseDocker(code.docker);
+			return { ast, ok: true };
 		}
 
 		default: {
