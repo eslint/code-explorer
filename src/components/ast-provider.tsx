@@ -4,10 +4,7 @@ import * as espree from "espree";
 import esquery from "esquery";
 import type { Node as EstreeNode } from "estree";
 import type { ParseResult, FileError } from "@eslint/core";
-import {
-	parseDocker,
-	visitorKeys as dockerVisitorKeys,
-} from "@eslint/docker";
+import { parseDocker, visitorKeys as dockerVisitorKeys } from "@eslint/docker";
 import css from "@eslint/css";
 import json from "@eslint/json";
 import markdown from "@eslint/markdown";

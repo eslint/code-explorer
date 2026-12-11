@@ -21,13 +21,7 @@ import {
 export type SourceType = Exclude<Options["sourceType"], undefined>;
 export type Version = EcmaVersion;
 export type Language =
-	| "javascript"
-	| "json"
-	| "markdown"
-	| "css"
-	| "html"
-	| "shell"
-	| "docker";
+	"javascript" | "json" | "markdown" | "css" | "html" | "shell" | "docker";
 export type JsonMode = "json" | "jsonc" | "json5";
 export type MarkdownMode = "commonmark" | "gfm";
 export type MarkdownFrontmatter = "off" | "yaml" | "toml" | "json";

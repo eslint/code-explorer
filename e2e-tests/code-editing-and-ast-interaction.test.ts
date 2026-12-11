@@ -162,7 +162,9 @@ test("should parse Dockerfiles and highlight matching AST nodes", async ({
 	const languageSelect = page.getByRole("combobox", { name: "Language" });
 	await languageSelect.click();
 	await page.getByRole("option", { exact: true, name: "Dockerfile" }).click();
-	await expect(page.getByRole("region", { name: "Dockerfile" })).toBeVisible();
+	await expect(
+		page.getByRole("region", { name: "Dockerfile" }),
+	).toBeVisible();
 
 	const codeEditor = page.getByRole("textbox", {
 		name: "Code Editor",
