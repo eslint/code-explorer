@@ -1,7 +1,7 @@
 import { FunnelIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useExplorer } from "@/hooks/use-explorer";
-import { useAST } from "@/hooks/use-ast";
+import { useAST } from "@/components/ast-provider";
 import { mergeClassNames } from "@/lib/utils";
 import type { FC } from "react";
 
