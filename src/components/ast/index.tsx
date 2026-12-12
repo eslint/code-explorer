@@ -6,10 +6,11 @@ import { Editor } from "@/components/editor";
 import { ErrorState } from "@/components/error-boundary";
 import { ASTTreeItem, type ASTNode } from "@/components/ast/ast-tree-item";
 import { parseError } from "@/lib/parse-error";
+import { convertNodesToRanges } from "../../lib/convert-nodes-to-ranges";
 
 export const AST: FC = () => {
 	const result = useAST();
-	const { viewModes, language } = useExplorer();
+	const { viewModes, language, filter } = useExplorer();
 	const { astView } = viewModes;
 
 	if (!result.ok) {
@@ -29,13 +30,30 @@ export const AST: FC = () => {
 				key={`${language}`}
 				defaultValue={[`0-${(result.ast as ASTNode).type}`]}
 			>
-				<ASTTreeItem
-					data={result.ast as ASTNode}
-					index={0}
-					esqueryMatchedNodes={
-						result.esqueryMatchedNodes as ASTNode[]
-					}
-				/>
+				{filter && result.esqueryMatchedNodes.length > 0 ? (
+					<>
+						{result.esqueryMatchedNodes.map((nodeMatch, index) => {
+							const node = nodeMatch as ASTNode;
+
+							return (
+								<ASTTreeItem
+								data={node}
+								key={`${node.type}-${convertNodesToRanges([node])[0] ?? index}`}
+								index={index + 1}
+								esqueryMatchedNodes={[]}
+							/>
+							)
+						})}
+					</>
+				) : (
+					<ASTTreeItem
+						data={result.ast as ASTNode}
+						index={0}
+						esqueryMatchedNodes={
+							result.esqueryMatchedNodes as ASTNode[]
+						}
+					/>
+				)}
 			</Accordion>
 		);
 	}
