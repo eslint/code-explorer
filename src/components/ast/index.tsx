@@ -37,12 +37,12 @@ export const AST: FC = () => {
 
 							return (
 								<ASTTreeItem
-								data={node}
-								key={`${node.type}-${convertNodesToRanges([node])[0] ?? index}`}
-								index={index + 1}
-								esqueryMatchedNodes={[]}
-							/>
-							)
+									data={node}
+									key={`${node.type}-${convertNodesToRanges([node])[0] ?? index}`}
+									index={index + 1}
+									esqueryMatchedNodes={[]}
+								/>
+							);
 						})}
 					</>
 				) : (
