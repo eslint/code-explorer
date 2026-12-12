@@ -8,6 +8,7 @@ import {
 	LanguageSupport,
 	StreamLanguage,
 } from "@codemirror/language";
+import { dockerFile } from "@codemirror/legacy-modes/mode/dockerfile";
 import { shell } from "@codemirror/legacy-modes/mode/shell";
 import { EditorView } from "@codemirror/view";
 import CodeMirror, { type BasicSetupOptions } from "@uiw/react-codemirror";
@@ -31,6 +32,7 @@ const languageExtensions: Record<
 	css: () => css(),
 	html: () => html(),
 	shell: () => new LanguageSupport(StreamLanguage.define(shell)),
+	docker: () => new LanguageSupport(StreamLanguage.define(dockerFile)),
 };
 
 const foldGutterExtension = foldGutter({

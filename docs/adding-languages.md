@@ -44,6 +44,9 @@ Now import the default options for the new language from `src/lib/const.ts`.
 For shell syntax highlighting, use the `shell` mode from
 `@codemirror/legacy-modes/mode/shell` through `StreamLanguage.define`.
 
+For Dockerfile syntax highlighting, use the `dockerFile` mode from
+`@codemirror/legacy-modes/mode/dockerfile` through `StreamLanguage.define`.
+
 ## Step 7: Wire the AST
 
 Add a parsing case to `parseCode` in `src/components/ast-provider.tsx` for the new language that produces `{ ok: true, ast }`. If the language has its own options, also add them to `ParseInput` and pass them in from `ASTProvider`.
@@ -52,3 +55,7 @@ For shell, use `parseShell` from `@eslint/shell`, pass the selected `bash`,
 `posix`, or `mksh` dialect, and use the package's exported `visitorKeys` for
 ESQuery traversal. Shell AST nodes expose `start`/`end` offsets rather than
 `range`/`loc`; use those offsets for editor highlights and tree inspection.
+
+For Dockerfiles, use `parseDocker` and the exported `visitorKeys` from
+`@eslint/docker` for parsing and ESQuery traversal. Docker AST nodes also use
+`start`/`end` offsets, which Code Explorer uses for editor highlights.
