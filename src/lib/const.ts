@@ -50,6 +50,11 @@ export const languages = [
 		label: "Shell",
 		icon: "/languages/shell.svg",
 	},
+	{
+		value: "docker",
+		label: "Dockerfile",
+		icon: "/languages/docker.svg",
+	},
 ];
 
 export const parsers = [
@@ -331,6 +336,7 @@ export const esquerySelectorPlaceholder = {
 	css: 'e.g. "Block > Declaration"',
 	html: 'e.g. "Document > Doctype"',
 	shell: 'e.g. "Command > Word"',
+	docker: 'e.g. "FromInstruction > ImageReference"',
 };
 
 export const defaultJsCode = `
@@ -491,6 +497,15 @@ for file in *.sh; do
 done
 `.trim();
 
+export const defaultDockerCode = `
+# Explore the Dockerfile syntax tree
+FROM node:24-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+CMD ["npm", "start"]
+`.trim();
+
 export const defaultCode: Code = {
 	javascript: defaultJsCode,
 	json: defaultJsonCode,
@@ -498,6 +513,7 @@ export const defaultCode: Code = {
 	css: defaultCssCode,
 	html: defaultHtmlCode,
 	shell: defaultShellCode,
+	docker: defaultDockerCode,
 };
 
 export const defaultJsOptions: JsOptions = {
