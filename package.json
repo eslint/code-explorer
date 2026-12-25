@@ -81,7 +81,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.20",
     "@eslint/core": "^1.2.1",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@rolldown/plugin-babel": "^0.3.2",
     "@types/eslint-plugin-jsx-a11y": "^6.10.1",
     "@types/esquery": "^1.5.4",
