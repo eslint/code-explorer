@@ -79,7 +79,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.20",
+    "@babel/core": "^7.29.21",
     "@eslint/core": "^1.2.1",
     "@playwright/test": "^1.66.1",
     "@rolldown/plugin-babel": "^0.3.2",
