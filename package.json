@@ -41,7 +41,7 @@
     "@codemirror/lang-markdown": "^6.5.3",
     "@codemirror/language": "^6.13.1",
     "@codemirror/legacy-modes": "^6.5.5",
-    "@codemirror/view": "^6.44.3",
+    "@codemirror/view": "^6.44.4",
     "@eslint/css": "^2.0.1",
     "@eslint/docker": "^0.2.0",
     "@eslint/js": "^9.39.5",
