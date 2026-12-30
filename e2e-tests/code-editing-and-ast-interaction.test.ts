@@ -153,6 +153,42 @@ test("should parse shell and highlight offset-only AST nodes", async ({
 	await expect(page.getByRole("region", { name: "Program" })).toBeVisible();
 });
 
+test("should parse Dockerfiles and highlight matching AST nodes", async ({
+	page,
+}) => {
+	await page.goto("/");
+	await page.getByRole("button", { name: "Language Options" }).click();
+
+	const languageSelect = page.getByRole("combobox", { name: "Language" });
+	await languageSelect.click();
+	await page.getByRole("option", { exact: true, name: "Dockerfile" }).click();
+	await expect(
+		page.getByRole("region", { name: "Dockerfile" }),
+	).toBeVisible();
+
+	const codeEditor = page.getByRole("textbox", {
+		name: "Code Editor",
+		exact: true,
+	});
+	await codeEditor.fill("FROM node:24-alpine\nRUN echo hello\n");
+	await page
+		.getByRole("textbox", { name: "ESQuery Selector" })
+		.fill("RunInstruction");
+
+	const highlight = codeEditor.locator(".bg-editorHighlightedRangeColor");
+	await expect(highlight).toHaveText(/RUN echo hello/);
+
+	const dockerfile = page.getByRole("region", { name: "Dockerfile" });
+	await dockerfile
+		.getByRole("listitem")
+		.filter({ hasText: "bodyArray" })
+		.getByRole("button", { name: "Toggle Property" })
+		.click();
+	await expect(
+		dockerfile.getByRole("button", { name: /RunInstruction/ }),
+	).toBeVisible();
+});
+
 test(`should keep ESQuery highlights aligned while typing before a matching literal`, async ({
 	page,
 }) => {

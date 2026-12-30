@@ -250,6 +250,8 @@ const Panel: FC<{ language: Language }> = ({ language }) => {
 			return <HTMLPanel />;
 		case "shell":
 			return <ShellPanel />;
+		case "docker":
+			return null;
 		default:
 			return <JavaScriptPanel />;
 	}

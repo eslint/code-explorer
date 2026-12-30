@@ -21,7 +21,7 @@ import {
 export type SourceType = Exclude<Options["sourceType"], undefined>;
 export type Version = EcmaVersion;
 export type Language =
-	"javascript" | "json" | "markdown" | "css" | "html" | "shell";
+	"javascript" | "json" | "markdown" | "css" | "html" | "shell" | "docker";
 export type JsonMode = "json" | "jsonc" | "json5";
 export type MarkdownMode = "commonmark" | "gfm";
 export type MarkdownFrontmatter = "off" | "yaml" | "toml" | "json";
@@ -36,6 +36,7 @@ export type Code = {
 	css: string;
 	html: string;
 	shell: string;
+	docker: string;
 };
 export type JsOptions = {
 	parser: string;
@@ -84,7 +85,7 @@ export type ViewModes = {
 	pathView: "code" | "graph";
 };
 
-type ExplorerState = {
+export type ExplorerState = {
 	tool: "ast" | "scope" | "path";
 	setTool: (tool: ExplorerState["tool"]) => void;
 
@@ -114,6 +115,9 @@ type ExplorerState = {
 
 	wrap: boolean;
 	setWrap: (wrap: boolean) => void;
+
+	filter: boolean;
+	setFilter: (filter: boolean) => void;
 
 	viewModes: ViewModes;
 	setViewModes: (viewModes: ViewModes) => void;
@@ -275,6 +279,9 @@ export const useExplorer = create<ExplorerState>()(
 
 				wrap: true,
 				setWrap: wrap => set({ wrap }),
+
+				filter: false,
+				setFilter: filter => set({ filter }),
 
 				viewModes: defaultViewModes,
 				setViewModes: viewModes => set({ viewModes }),
