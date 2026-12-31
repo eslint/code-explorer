@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, use, useEffect, useState } from "react";
 import { getPreferredColorScheme } from "@/lib/utils";
 
 export type Theme = "dark" | "light" | "system";
@@ -27,7 +27,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
 	storageKey = "vite-ui-theme",
 	...props
 }) => {
-	const [theme, setThemeState] = useState<Theme>(
+	const [theme, setTheme] = useState<Theme>(
 		() => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
 	);
 
@@ -41,20 +41,20 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
 		root.classList.add(appliedTheme);
 	}, [theme]);
 
-	const setTheme = (newTheme: Theme) => {
+	const saveTheme = (newTheme: Theme) => {
 		localStorage.setItem(storageKey, newTheme);
-		setThemeState(newTheme);
+		setTheme(newTheme);
 	};
 
 	return (
-		<ThemeProviderContext {...props} value={{ theme, setTheme }}>
+		<ThemeProviderContext {...props} value={{ theme, setTheme: saveTheme }}>
 			{children}
 		</ThemeProviderContext>
 	);
 };
 
 export const useTheme = (): ThemeProviderState => {
-	const context = useContext(ThemeProviderContext);
+	const context = use(ThemeProviderContext);
 	if (!context) {
 		throw new Error("useTheme must be used within a ThemeProvider");
 	}
