@@ -27,7 +27,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
 	storageKey = "vite-ui-theme",
 	...props
 }) => {
-	const [theme, setThemeState] = useState<Theme>(
+	const [theme, setTheme] = useState<Theme>(
 		() => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
 	);
 
@@ -41,13 +41,13 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
 		root.classList.add(appliedTheme);
 	}, [theme]);
 
-	const setTheme = (newTheme: Theme) => {
+	const saveTheme = (newTheme: Theme) => {
 		localStorage.setItem(storageKey, newTheme);
-		setThemeState(newTheme);
+		setTheme(newTheme);
 	};
 
 	return (
-		<ThemeProviderContext {...props} value={{ theme, setTheme }}>
+		<ThemeProviderContext {...props} value={{ theme, setTheme: saveTheme }}>
 			{children}
 		</ThemeProviderContext>
 	);

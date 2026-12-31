@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo } from "react";
+import { createContext, use, useMemo } from "react";
 import { Buffer } from "buffer";
 import * as espree from "espree";
 import esquery from "esquery";
@@ -96,7 +96,7 @@ export const ASTProvider: React.FC<ASTProviderProps> = ({ children }) => {
 };
 
 export function useAST() {
-	const context = useContext(ASTProviderContext);
+	const context = use(ASTProviderContext);
 	if (!context) {
 		throw new Error("useAST must be used within an ASTProvider");
 	}

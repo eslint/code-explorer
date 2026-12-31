@@ -6,11 +6,17 @@ import pluginJsxA11y from "eslint-plugin-jsx-a11y-x";
 import playwright from "eslint-plugin-playwright";
 import { defineConfig, globalIgnores } from "eslint/config";
 
-const reactHooksPortsOff = Object.fromEntries(
+// Report the preset's rules as errors, and leave the hook rules to eslint-plugin-react-hooks.
+const reactRules = Object.fromEntries(
 	Object.keys(
-		pluginReact.configs["disable-conflict-eslint-plugin-react-hooks"]
-			.rules ?? {},
-	).map(name => [name.replace("react-hooks/", "@eslint-react/"), "off"]),
+		pluginReact.configs["recommended-type-checked"].rules ?? {},
+	).map(name => [
+		name,
+		name.replace("@eslint-react/", "react-hooks/") in
+		pluginReactHooks.configs.flat.recommended.rules
+			? "off"
+			: "error",
+	]),
 );
 
 export default defineConfig([
@@ -35,14 +41,16 @@ export default defineConfig([
 		name: "code-explorer/app",
 		files: ["src/**/*.{ts,tsx}"],
 		extends: [
-			pluginReact.configs["recommended-typescript"],
+			pluginReact.configs["recommended-type-checked"],
 			pluginReactHooks.configs.flat.recommended,
 			pluginJsxA11y.configs.recommended,
 		],
+		languageOptions: {
+			parserOptions: { projectService: true },
+		},
 		rules: {
-			...reactHooksPortsOff,
+			...reactRules,
 			"@eslint-react/no-array-index-key": "off",
-			"@eslint-react/use-state": "off",
 		},
 	},
 	{
